@@ -5,6 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.andimuhammadrajendrarabihperkasa0015.asesmen1.ui.screen.InfoScreen
 import com.andimuhammadrajendrarabihperkasa0015.asesmen1.ui.screen.MainScreen
 
 @Composable
@@ -14,7 +15,10 @@ fun SetupNavGraph(navController: NavHostController = rememberNavController()){
         startDestination = Screen.Home.route
     ){
         composable(route = Screen.Home.route){
-            MainScreen()
+            MainScreen(navController)
+        }
+        composable(route = Screen.Info.route){
+            InfoScreen(navController)
         }
     }
 }
