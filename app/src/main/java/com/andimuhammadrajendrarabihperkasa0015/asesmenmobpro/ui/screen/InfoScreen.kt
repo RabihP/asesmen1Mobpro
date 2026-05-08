@@ -1,4 +1,4 @@
-package com.andimuhammadrajendrarabihperkasa0015.asesmen1.ui.screen
+package com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.ui.screen
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement

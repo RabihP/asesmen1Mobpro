@@ -1,4 +1,4 @@
-package com.andimuhammadrajendrarabihperkasa0015.asesmen1.navigation
+package com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.navigation
 
 sealed class Screen(val route: String) {
     data object Home: Screen("mainScreen")

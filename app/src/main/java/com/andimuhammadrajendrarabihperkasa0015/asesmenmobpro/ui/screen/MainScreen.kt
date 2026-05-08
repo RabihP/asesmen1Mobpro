@@ -1,4 +1,4 @@
-package com.andimuhammadrajendrarabihperkasa0015.asesmen1.ui.screen
+package com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.ui.screen
 
 import android.content.Context
 import android.content.Intent
@@ -52,7 +52,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.andimuhammadrajendrarabihperkasa0015.asesmen1.navigation.Screen
+import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.navigation.Screen
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.R
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.model.Logo
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.ui.theme.AsesmenMobproTheme
