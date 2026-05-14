@@ -7,6 +7,7 @@ import androidx.room.PrimaryKey
 data class Weapons(
     @PrimaryKey(autoGenerate = true)
     override val id: Long = 0L,
-    override val grade : Int,
+    override val name: String,
+    override val grade : String,
     override val creationDate: String
-): Equipment(id,grade,creationDate)
+): Equipment(id, name ,grade,creationDate)

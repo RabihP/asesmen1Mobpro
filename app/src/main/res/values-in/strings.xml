@@ -6,13 +6,12 @@
     <string name="sp_points">Poin Mental</string>
     <string name="agent_level">Pangkat Agen</string>
     <string name="five">5</string>
-    <string name="risk_level">Tingkat Ancaman</string>
     <string name="aleph">ALEPH</string>
-    <string name="input_invalid">Tidak boleh kosong.</string>
     <string name="one">1</string>
     <string name="two">2</string>
     <string name="three">3</string>
     <string name="four">4</string>
+    <string name="name">Nama</string>
     <string name="zayin">ZAYIN</string>
     <string name="teth">TETH</string>
     <string name="he">HE</string>
@@ -25,4 +24,12 @@
     <string name="go_back">Kembali</string>
     <string name="info_logo">Info Tingkat Ketakutan</string>
     <string name="fear_level_info">Luka mental yang diderita oleh suatu agen tergantung pada tingkat takut mereka. Tingkat takut di hitung dari pangkat agen dan tingkat ancaman abnormalitas. Tingkat ancaman abnormalitas memiliki nilai dari 1 untuk ZAYIN ke 5 untuk ALEPH. Rumus menghitung tingkat takut agen itu (Pangkat Agen - Tingkat Ancaman), ketika suatu agen memiliki tingkat takut level 0 atau lebih tinggi, mereka tidak akan menderita luka mental, ketika suatu agen memiliki tingkat takut -1, mereka akan menderita luka mental sebesar 10%, agen dengan tingkat takut -2 akan menderita luka mental sebesar 30%, agen dengan tingkat takut -3 akan menderita luka mental sebesar 60%, terakhir agen dengan tingkat taku -4 akan menderita luka mental sebesar 100%</string>
+    <string name="add_equipment">Tambah Equipment Baru</string>
+    <string name="list_empty">List Kosong</string>
+    <string name="add_weapon">Tambah Senjata</string>
+    <string name="edit_weapon">Edit Senjata</string>
+    <string name="invalid">Tidak boleh ada input kosong</string>
+    <string name="save">Simpan</string>
+    <string name="other">Lainnya</string>
+    <string name="delete">Hapus</string>
 </resources>
