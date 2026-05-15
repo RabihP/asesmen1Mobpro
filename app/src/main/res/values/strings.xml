@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">LobCorp++</string>
     <string name="lc_logo">Lobotomy Corp. Logo</string>
-    <string name="intro">LobCorp++ is non-official app design as a tool for creating custom ego equipment for the game. All you have to do is select what type of equipment you want then input in the forms and save.</string>
     <string name="damage_type">Damage Type</string>
     <string name="ego_grade">Grade</string>
     <string name="one">1</string>

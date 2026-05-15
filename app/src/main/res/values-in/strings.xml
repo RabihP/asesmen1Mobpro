@@ -2,7 +2,6 @@
 <resources>
     <string name="app_name">LobCorp+</string>
     <string name="lc_logo">Logo Lobotomy Corp.</string>
-    <string name="intro">LobCorp++ adalah aplikasi tidak ofisial yang dibuat sebagai alat kalkulasi jumlah luka mental yang disebabkan oleh suatu abnormalitas. Cara kerjanya adalah user inputkan jumlah poin mental agen, lalu pangkat agen tersebut, dan tingkat ancaman abnormalitasnya untuk menghitung jumlah luka mental yang mereka akan dapatkan.</string>
     <string name="five">5</string>
     <string name="aleph">ALEPH</string>
     <string name="ego_grade">Nilai Equipment</string>
