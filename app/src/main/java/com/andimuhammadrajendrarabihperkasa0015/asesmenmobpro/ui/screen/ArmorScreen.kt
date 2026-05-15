@@ -106,7 +106,7 @@ fun ArmorScreen(navController: NavHostController, id: Long? = null){
                 ),
                 actions = {
                     IconButton({
-                        if (name == ""){
+                        if (name == "" || redRes == "" || whiteRes == "" || blackRes == "" || paleRes == ""){
                             Toast.makeText(context,R.string.invalid, Toast.LENGTH_LONG).show()
                             return@IconButton
                         }

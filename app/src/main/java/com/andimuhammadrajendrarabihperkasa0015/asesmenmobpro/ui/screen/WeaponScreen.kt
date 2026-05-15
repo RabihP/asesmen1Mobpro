@@ -49,7 +49,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.R
-import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.model.Logo
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.model.WeaponViewModel
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.ui.dialogues.DisplayAlertDialog
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.ui.theme.AsesmenMobproTheme
@@ -118,7 +117,7 @@ fun WeaponScreen(navController: NavHostController, id: Long? = null){
                 ),
                 actions = {
                     IconButton({
-                        if (name == ""){
+                        if (name == "" || damage =="" || attackSpeed =="" || attackRange ==""){
                             Toast.makeText(context,R.string.invalid, Toast.LENGTH_LONG).show()
                             return@IconButton
                         }

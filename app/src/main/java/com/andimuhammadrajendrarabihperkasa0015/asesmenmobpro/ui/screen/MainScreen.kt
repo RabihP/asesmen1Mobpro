@@ -156,6 +156,7 @@ fun MainScreenContent(logo: Logo , modifier: Modifier= Modifier, navController: 
                 contentDescription = stringResource(R.string.lc_logo, logo.nama),
                 modifier = Modifier.fillMaxWidth()
             )
+            Text(text = stringResource(id = R.string.intro))
             Text(text = stringResource(id = R.string.list_empty))
         }
     } else {
