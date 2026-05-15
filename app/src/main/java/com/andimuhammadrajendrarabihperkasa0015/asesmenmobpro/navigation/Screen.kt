@@ -11,4 +11,10 @@ sealed class Screen(val route: String) {
     data object EditWeapon: Screen("weaponScreen/{$KEY_ID_WEAPON}") {
         fun withId(id: Long) = "weaponScreen/$id"
     }
+
+    data object Armor: Screen("armorScreen")
+
+    data object EditArmor: Screen("armorScreen/{$KEY_ID_ARMOR}") {
+        fun withId(id: Long) = "armorScreen/$id"
+    }
 }

@@ -20,7 +20,7 @@ class ViewModelFactory (
         }else if (modelClass.isAssignableFrom(WeaponViewModel::class.java)){
             return WeaponViewModel(wDao) as T
         }else if (modelClass.isAssignableFrom(ArmorViewModel::class.java)){
-            return WeaponViewModel(wDao) as T
+            return ArmorViewModel(aDao) as T
         }
         throw IllegalArgumentException("Unknown ViewModel class")
     }

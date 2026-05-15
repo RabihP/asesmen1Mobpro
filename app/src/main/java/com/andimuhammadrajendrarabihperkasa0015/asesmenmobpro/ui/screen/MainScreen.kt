@@ -15,7 +15,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
@@ -29,6 +32,9 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -89,17 +95,7 @@ fun MainScreen(navController: NavHostController){
             )
         },
         floatingActionButton = {
-            FloatingActionButton(
-                onClick =  {
-                    navController.navigate(Screen.Weapon.route)
-                }
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.Add,
-                    contentDescription = stringResource(R.string.add_equipment),
-                    tint = MaterialTheme.colorScheme.primary
-                )
-            }
+            MoreAction(navController)
         }
     ){
         innerPadding-> MainScreenContent(logo[0], Modifier.padding(innerPadding), navController)
@@ -111,10 +107,11 @@ fun MainScreenContent(logo: Logo , modifier: Modifier= Modifier, navController: 
     val context = LocalContext.current
     val factory = ViewModelFactory(context)
     val viewModel: MainViewModel = viewModel(factory = factory)
-    val data by viewModel.weaponData.collectAsState().also { viewModel.armorData.collectAsState() }
+    val armorData by viewModel.armorData.collectAsState()
+    val weaponData by viewModel.weaponData.collectAsState()
+    val equipmentData = armorData + weaponData
 
-
-    if (data.isEmpty()){
+    if (equipmentData.isEmpty()){
         Column(
             modifier = modifier
                 .fillMaxSize()
@@ -131,9 +128,13 @@ fun MainScreenContent(logo: Logo , modifier: Modifier= Modifier, navController: 
                 contentPadding = PaddingValues(bottom = 84.dp)
             ) {
 
-                items(data) {
+                items(equipmentData) {
                     ListItem(equipment = it){
-                        navController.navigate(Screen.EditWeapon.withId(it.id))
+                        if(it.type) {
+                            navController.navigate(Screen.EditArmor.withId(it.id))
+                        }else{
+                            navController.navigate(Screen.EditWeapon.withId(it.id))
+                        }
                     }
                     HorizontalDivider()
                 }
@@ -141,6 +142,40 @@ fun MainScreenContent(logo: Logo , modifier: Modifier= Modifier, navController: 
         }
 
     }
+@Composable
+fun MoreAction(navController: NavHostController) {
+    var expanded by remember { mutableStateOf(false) }
+    FloatingActionButton(
+        {expanded = true }
+    ){
+        Icon(
+            imageVector = Icons.Filled.Add,
+            contentDescription = stringResource(R.string.add_equipment),
+            tint = MaterialTheme.colorScheme.primary
+        )
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = {expanded = false}
+        ) {
+            DropdownMenuItem(
+                text = {
+                    Text(text = stringResource(id = R.string.add_weapon))
+                },
+                onClick = {
+                    navController.navigate(Screen.Weapon.route)
+                }
+            )
+            DropdownMenuItem(
+                text = {
+                    Text(text = stringResource(id = R.string.add_armor))
+                },
+                onClick = {
+                    navController.navigate(Screen.Armor.route)
+                }
+            )
+        }
+    }
+}
 
 
 @Composable
@@ -161,6 +196,16 @@ fun ListItem(equipment: Equipment, onClick: () -> Unit){
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
+        if(equipment.type){
+            Text(
+                text = ""
+            )
+        }else{
+            Text(
+                text = ""
+            )
+        }
+
         Text(
             text = equipment.creationDate,
         )
