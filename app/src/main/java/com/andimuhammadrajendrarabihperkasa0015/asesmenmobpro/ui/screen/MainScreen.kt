@@ -119,7 +119,7 @@ fun MainScreen(navController: NavHostController){
                     IconButton(onClick = { navController.navigate(Screen.Info.route) }) {
                         Icon(
                             imageVector = Icons.Outlined.Info,
-                            contentDescription = stringResource(R.string.fear_level_info),
+                            contentDescription = stringResource(R.string.ego_info),
                             tint = MaterialTheme.colorScheme.primary
                         )
                     }
