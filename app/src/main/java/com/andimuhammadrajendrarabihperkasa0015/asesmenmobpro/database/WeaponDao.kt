@@ -14,4 +14,6 @@ abstract class WeaponDao: BaseDao<Weapons> {
     @Query("SELECT * FROM Weapons WHERE id = :id")
     abstract suspend fun getWeaponById(id: Long): Weapons?
 
+    @Query("DELETE FROM Weapons WHERE id = :id")
+    abstract suspend fun deleteById(id: Long)
 }

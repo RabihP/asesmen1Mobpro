@@ -16,7 +16,7 @@
     <string name="teth">TETH</string>
     <string name="he">HE</string>
     <string name="waw">WAW</string>
-    <string name="calculate">Hitung</string>
+    <string name="cancel">Batal</string>
     <string name="reset">Reset</string>
     <string name="message">LobCorp+ Kuatan Mental: %1$.0f</string>
     <string name="sanity_result">Kuatan Mental Tersisa: %1$.0f</string>
@@ -32,4 +32,5 @@
     <string name="save">Simpan</string>
     <string name="other">Lainnya</string>
     <string name="delete">Hapus</string>
+    <string name="delete_message">Hapus data ini?</string>
 </resources>

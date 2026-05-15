@@ -15,7 +15,7 @@
     <string name="he">HE</string>
     <string name="waw">WAW</string>
     <string name="aleph">ALEPH</string>
-    <string name="calculate">Calculate</string>
+    <string name="cancel">Cancel</string>
     <string name="reset">Reset</string>
     <string name="share">Share</string>
     <string name="message">LobCorp+ Sanity Result: %1$.0f</string>
@@ -31,4 +31,5 @@
     <string name="save">Save</string>
     <string name="other">Other</string>
     <string name="delete">Delete</string>
+    <string name="delete_message">Confirm Delete?</string>
 </resources>

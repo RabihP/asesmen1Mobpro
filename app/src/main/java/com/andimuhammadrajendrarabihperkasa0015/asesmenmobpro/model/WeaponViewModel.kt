@@ -39,9 +39,9 @@ class WeaponViewModel(private  val dao: WeaponDao): ViewModel(){
         }
     }
 
-    fun delete(weapon: Weapons) {
+    fun delete(id: Long) {
         viewModelScope.launch(Dispatchers.IO){
-            dao.delete(weapon)
+            dao.deleteById(id)
         }
     }
 }

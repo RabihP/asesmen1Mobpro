@@ -12,7 +12,5 @@ interface BaseDao<T> {
     @Update
     suspend fun update(entity: T)
 
-    @Delete
-    fun delete(entity: T)
 
 }

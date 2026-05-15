@@ -44,6 +44,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.ui.dialogues.DisplayAlertDialog
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.R
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.model.Logo
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.model.WeaponViewModel
@@ -136,6 +137,15 @@ fun WeaponScreen(navController: NavHostController, id: Long? = null){
 
             modifier = Modifier.padding(padding)
         )
+        if (id != null && showDialog){
+            DisplayAlertDialog(
+                onDismissRequest = {showDialog = false}
+            ) {
+                showDialog = false
+                viewModel.delete(id)
+                navController.popBackStack()
+            }
+        }
     }
 }
 @Composable
