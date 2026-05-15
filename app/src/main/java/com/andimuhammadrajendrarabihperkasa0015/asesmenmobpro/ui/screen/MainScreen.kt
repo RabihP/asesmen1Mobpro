@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,7 +16,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -38,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -119,15 +120,19 @@ fun MainScreenContent(logo: Logo , modifier: Modifier= Modifier, navController: 
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-
+            Image(
+                painter = painterResource(id=logo.imageResId),
+                contentDescription =stringResource(R.string.lc_logo,logo.nama),
+                modifier = Modifier.fillMaxWidth()
+            )
             Text(text = stringResource(id = R.string.list_empty))
         }
     }else {
             LazyColumn(
                 modifier = modifier.fillMaxSize(),
                 contentPadding = PaddingValues(bottom = 84.dp)
-            ) {
-
+            )
+            {
                 items(equipmentData) {
                     ListItem(equipment = it){
                         if(it.type) {
@@ -140,7 +145,6 @@ fun MainScreenContent(logo: Logo , modifier: Modifier= Modifier, navController: 
                 }
             }
         }
-
     }
 @Composable
 fun MoreAction(navController: NavHostController) {
@@ -191,20 +195,21 @@ fun ListItem(equipment: Equipment, onClick: () -> Unit){
             text = equipment.grade,
             fontWeight = FontWeight.Bold
         )
+        if(equipment.type){
+            Text(
+                text = "Armor"
+            )
+        }else{
+            Text(
+                text = "Weapon"
+            )
+        }
         Text(
             text = equipment.name,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
-        if(equipment.type){
-            Text(
-                text = ""
-            )
-        }else{
-            Text(
-                text = ""
-            )
-        }
+
 
         Text(
             text = equipment.creationDate,

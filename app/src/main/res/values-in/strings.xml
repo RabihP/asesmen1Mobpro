@@ -3,10 +3,9 @@
     <string name="app_name">LobCorp+</string>
     <string name="lc_logo">Logo Lobotomy Corp.</string>
     <string name="intro">LobCorp+ adalah aplikasi tidak ofisial yang dibuat sebagai alat kalkulasi jumlah luka mental yang disebabkan oleh suatu abnormalitas. Cara kerjanya adalah user inputkan jumlah poin mental agen, lalu pangkat agen tersebut, dan tingkat ancaman abnormalitasnya untuk menghitung jumlah luka mental yang mereka akan dapatkan.</string>
-    <string name="sp_points">Poin Mental</string>
-    <string name="agent_level">Pangkat Agen</string>
     <string name="five">5</string>
     <string name="aleph">ALEPH</string>
+    <string name="ego_grade">Nilai Equipment</string>
     <string name="one">1</string>
     <string name="two">2</string>
     <string name="three">3</string>
@@ -28,9 +27,23 @@
     <string name="list_empty">List Kosong</string>
     <string name="add_weapon">Tambah Senjata</string>
     <string name="edit_weapon">Edit Senjata</string>
+    <string name="edit_armor">Ubah Armor</string>
     <string name="invalid">Tidak boleh ada input kosong</string>
     <string name="save">Simpan</string>
     <string name="other">Lainnya</string>
     <string name="delete">Hapus</string>
     <string name="delete_message">Hapus data ini?</string>
+    <string name="add_armor">Tambah Armor</string>
+    <string name="red">Merah</string>
+    <string name="redRes">Daya Tahan Fisikal</string>
+    <string name="white">Putih</string>
+    <string name="whiteRes">Daya Tahan Mental</string>
+    <string name="black">Hitam</string>
+    <string name="blackRes">Daya Tahan Korosif</string>
+    <string name="pale">Pucat</string>
+    <string name="paleRes">Daya Tahan Jiwa</string>
+    <string name="damage">Kekuatan</string>
+    <string name="attack_speed">Kecepatan Serangan</string>
+    <string name="attack_range">Jangkau Serangan</string>
+    <string name="damage_type">Tipe Serangan</string>
 </resources>

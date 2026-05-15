@@ -2,8 +2,8 @@
     <string name="app_name">LobCorp+</string>
     <string name="lc_logo">Lobotomy Corp. Logo</string>
     <string name="intro">LobCorp+ is non-official app design as a tool for calculating sanity damage done by an abnormality. All you have to do is input the agents current SP, their level, and the abnormality\'s risk level to determine how much sanity damage they will take.</string>
-    <string name="sp_points">Sanity Points</string>
-    <string name="agent_level">Agent Level</string>
+    <string name="damage_type">Damage Type</string>
+    <string name="ego_grade">Grade</string>
     <string name="one">1</string>
     <string name="two">2</string>
     <string name="three">3</string>
@@ -27,9 +27,22 @@
     <string name="list_empty">List is Empty</string>
     <string name="add_weapon">Add Weapon</string>
     <string name="edit_weapon">Edit Weapon</string>
+    <string name="add_armor">Add Armor</string>
+    <string name="edit_armor">Edit Armor</string>
     <string name="invalid">Cannot have empty values</string>
     <string name="save">Save</string>
     <string name="other">Other</string>
     <string name="delete">Delete</string>
     <string name="delete_message">Confirm Delete?</string>
+    <string name="red">Red</string>
+    <string name="redRes">Red Resistance</string>
+    <string name="white">White</string>
+    <string name="whiteRes">White Resistance</string>
+    <string name="black">Black</string>
+    <string name="blackRes">Black Resistance</string>
+    <string name="pale">Pale</string>
+    <string name="paleRes">Pale Resistance</string>
+    <string name="damage">Damage</string>
+    <string name="attack_speed">Attack Speed</string>
+    <string name="attack_range">Attack Range</string>
 </resources>

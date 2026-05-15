@@ -12,11 +12,20 @@ import java.util.Locale
 class ArmorViewModel(private val dao: ArmorDao): ViewModel(){
     private val formatter = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
 
-    fun insert(name: String, grade: String) {
+    fun insert(name: String,
+               grade: String,
+               redRes: Double,
+               whiteRes: Double,
+               blackRes: Double,
+               paleRes: Double,) {
         val armor = Armor(
             name = name,
             type = true,
             grade = grade,
+            redRes = redRes,
+            whiteRes = whiteRes,
+            blackRes = blackRes,
+            paleRes = paleRes,
             creationDate = formatter.format(Date())
         )
         viewModelScope.launch(Dispatchers.IO) {
@@ -28,12 +37,22 @@ class ArmorViewModel(private val dao: ArmorDao): ViewModel(){
         return dao.getArmorById(id)
     }
 
-    fun update(id: Long, name: String, grade: String) {
+    fun update(id: Long,
+               name: String,
+               grade: String,
+               redRes: Double,
+               whiteRes: Double,
+               blackRes: Double,
+               paleRes: Double) {
         val armor = Armor(
             id = id,
             name = name,
             type = true,
             grade = grade,
+            redRes = redRes,
+            whiteRes = whiteRes,
+            blackRes = blackRes,
+            paleRes = paleRes,
             creationDate = formatter.format(Date())
         )
         viewModelScope.launch(Dispatchers.IO) {

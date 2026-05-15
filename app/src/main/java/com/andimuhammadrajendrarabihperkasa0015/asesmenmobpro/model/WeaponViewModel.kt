@@ -12,10 +12,22 @@ import java.util.Locale
 class WeaponViewModel(private  val dao: WeaponDao): ViewModel(){
     private val formatter = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
 
-    fun insert(name: String, grade: String){
+    fun insert(
+        name: String,
+        grade: String,
+        damageType: String,
+        damage: Double,
+        attackSpeed: Double,
+        attackRange: Double
+    ){
         val weapon = Weapons(
             name = name,
+            type = false,
             grade = grade,
+            damageType = damageType,
+            damage = damage,
+            attackSpeed = attackSpeed,
+            attackRange = attackRange,
             creationDate = formatter.format(Date())
         )
         viewModelScope.launch(Dispatchers.IO){
@@ -27,11 +39,24 @@ class WeaponViewModel(private  val dao: WeaponDao): ViewModel(){
         return dao.getWeaponById(id)
     }
 
-    fun update(id: Long, name: String, grade: String){
+    fun update(
+        id: Long,
+        name: String,
+        grade: String,
+        damageType: String,
+        damage: Double,
+        attackSpeed: Double,
+        attackRange: Double
+    ){
         val weapon = Weapons(
             id = id,
             name = name,
+            type = false,
             grade = grade,
+            damageType = damageType,
+            damage = damage,
+            attackSpeed = attackSpeed,
+            attackRange = attackRange,
             creationDate = formatter.format(Date())
         )
         viewModelScope.launch(Dispatchers.IO){

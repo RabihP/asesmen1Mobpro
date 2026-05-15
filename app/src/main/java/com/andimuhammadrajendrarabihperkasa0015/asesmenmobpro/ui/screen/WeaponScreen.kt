@@ -1,5 +1,6 @@
 package com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.ui.screen
 
+import android.content.res.Configuration
 import android.widget.Toast
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -41,13 +42,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
-import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.ui.dialogues.DisplayAlertDialog
+import androidx.navigation.compose.rememberNavController
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.R
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.model.Logo
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.model.WeaponViewModel
+import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.ui.dialogues.DisplayAlertDialog
+import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.ui.theme.AsesmenMobproTheme
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.util.ViewModelFactory
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -56,25 +61,37 @@ fun WeaponScreen(navController: NavHostController, id: Long? = null){
     val context = LocalContext.current
     val factory = ViewModelFactory(context)
     val viewModel: WeaponViewModel = viewModel(factory = factory)
-    val radioOptions = listOf(
+    var showDialog by remember { mutableStateOf(false) }
+    val gradeOptions = listOf(
         stringResource(R.string.zayin),
         stringResource(R.string.teth),
         stringResource(R.string.he),
         stringResource(R.string.waw),
         stringResource(R.string.aleph)
     )
-    var name by remember { mutableStateOf("")}
-    var grade by remember { mutableStateOf(radioOptions[0])}
-    var showDialog by remember { mutableStateOf(false) }
-    val logo = listOf(
-        Logo("LobCorpWideLogo", R.drawable.lob_corp_logo_wide)
+    val damageOptions = listOf(
+        stringResource(R.string.red),
+        stringResource(R.string.white),
+        stringResource(R.string.black),
+        stringResource(R.string.pale)
     )
+    var name by remember { mutableStateOf("")}
+    var grade by remember { mutableStateOf(gradeOptions[0])}
+    var damageType by remember { mutableStateOf(damageOptions[0])}
+    var damage by remember { mutableStateOf("") }
+    var attackSpeed by remember { mutableStateOf("") }
+    var attackRange by remember { mutableStateOf("") }
 
     LaunchedEffect(Unit) {
         if (id == null) return@LaunchedEffect
         val data = viewModel.getWeapon(id) ?: return@LaunchedEffect
         name = data.name
         grade = data.grade
+        damageType = data.damageType
+        damage = data.damage.toString()
+        attackSpeed = data.attackSpeed.toString()
+        attackRange = data.attackRange.toString()
+
     }
 
     Scaffold(
@@ -106,9 +123,9 @@ fun WeaponScreen(navController: NavHostController, id: Long? = null){
                             return@IconButton
                         }
                         if (id == null){
-                            viewModel.insert(name, grade)
+                            viewModel.insert(name, grade, damageType, damage.toDouble(), attackSpeed.toDouble(), attackRange.toDouble())
                         } else {
-                            viewModel.update(id,name,grade)
+                            viewModel.update(id,name,grade, damageType, damage.toDouble(), attackSpeed.toDouble(), attackRange.toDouble() )
                         }
                         navController.popBackStack()
                     }) {
@@ -131,10 +148,18 @@ fun WeaponScreen(navController: NavHostController, id: Long? = null){
         FormWeapon(
             name = name,
             onNameChange = {name = it},
-            radioOptions = radioOptions,
+            gradeOptions = gradeOptions,
             grade = grade,
             onGradeChange = {grade = it},
-
+            damageOptions = damageOptions,
+            damageType = damageType,
+            onDamageTypeChange = {damageType = it},
+            damage = damage,
+            onDamageChange = {damage = it},
+            attackSpeed = attackSpeed,
+            onAttackSpeedChange = {attackSpeed = it},
+            attackRange = attackRange,
+            onAttackRangeChange = {attackRange = it},
             modifier = Modifier.padding(padding)
         )
         if (id != null && showDialog){
@@ -176,14 +201,20 @@ fun DeleteAction(delete: () -> Unit) {
 }
 @Composable
 fun FormWeapon(
-    name: String, onNameChange: (String) -> Unit,
-    radioOptions: List<String>,
-    grade: String, onGradeChange: (String) -> Unit,
-    modifier : Modifier
-){
+        name: String, onNameChange: (String) -> Unit,
+        gradeOptions: List<String>,
+        grade: String, onGradeChange: (String) -> Unit,
+        damageOptions: List<String>,
+        damageType: String, onDamageTypeChange: (String) -> Unit,
+        damage: String, onDamageChange: (String) -> Unit,
+        attackSpeed: String, onAttackSpeedChange: (String) -> Unit,
+        attackRange: String, onAttackRangeChange: (String) -> Unit,
+        modifier : Modifier
+    ){
     Column(
         modifier = modifier.fillMaxSize().padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         OutlinedTextField(
             value = name,
@@ -196,20 +227,83 @@ fun FormWeapon(
             ),
             modifier = Modifier.fillMaxWidth()
         )
-        Column(
-            modifier = Modifier.padding(top = 6.dp)
-                .border(1.dp, Color.Gray, RoundedCornerShape(4.dp))
-        ) {
-            radioOptions.forEach { text ->
-                GradeOption(
-                    grade = text,
-                    isSelected = grade== text,
-                    modifier = Modifier.selectable(
-                        selected = grade == text,
-                        onClick = {onGradeChange(text)},
-                        role = Role.RadioButton
-                    ).weight(1f).padding(16.dp)
+        OutlinedTextField(
+            value = damage,
+            onValueChange = {onDamageChange(it)},
+            label = {Text(text= stringResource(R.string.damage))},
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Number,
+                imeAction = ImeAction.Next
+            ),
+            modifier = Modifier.fillMaxWidth()
+        )
+        OutlinedTextField(
+            value = attackSpeed,
+            onValueChange = {onAttackSpeedChange(it)},
+            label = {Text(text= stringResource(R.string.attack_speed))},
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Number,
+                imeAction = ImeAction.Next
+            ),
+            modifier = Modifier.fillMaxWidth()
+        )
+        OutlinedTextField(
+            value = attackRange,
+            onValueChange = {onAttackRangeChange(it)},
+            label = {Text(text= stringResource(R.string.attack_range))},
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Number,
+                imeAction = ImeAction.Done
+            ),
+            modifier = Modifier.fillMaxWidth()
+        )
+        Row(
+            modifier = Modifier.padding(top = 6.dp).border(1.dp, Color.Gray, RoundedCornerShape(4.dp)),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        )
+        {
+            Column(
+                modifier = Modifier.padding(top = 6.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.ego_grade) ,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(start = 45.dp)
                 )
+                gradeOptions.forEach { text ->
+                    GradeOption(
+                        grade = text,
+                        isSelected = grade== text,
+                        modifier = Modifier.selectable(
+                            selected = grade == text,
+                            onClick = {onGradeChange(text)},
+                            role = Role.RadioButton
+                        ).weight(1f).padding(16.dp)
+                    )
+                }
+            }
+            Column(
+                modifier = Modifier.padding(top = 6.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.damage_type) ,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(start = 10.dp)
+                )
+                damageOptions.forEach { text ->
+                    DamageOption(
+                        damageType = text,
+                        isSelected = damageType== text,
+                        modifier = Modifier.selectable(
+                            selected = damageType == text,
+                            onClick = {onDamageTypeChange(text)},
+                            role = Role.RadioButton
+                        ).weight(1f).padding(16.dp)
+                    )
+                }
             }
         }
     }
@@ -218,14 +312,38 @@ fun FormWeapon(
 @Composable
 fun GradeOption(grade: String, isSelected: Boolean, modifier: Modifier) {
     Row(
-        modifier = Modifier.padding(start = 8.dp),
+        modifier = modifier,
         verticalAlignment = Alignment.CenterVertically
     ) {
         RadioButton(selected = isSelected, onClick = null)
         Text(
             text = grade,
             style = MaterialTheme.typography.bodyLarge,
-            modifier = modifier.padding(start = 8.dp)
+            modifier = Modifier.padding(start = 8.dp)
         )
+    }
+}
+
+@Composable
+fun DamageOption(damageType: String, isSelected: Boolean, modifier: Modifier) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        RadioButton(selected = isSelected, onClick = null)
+        Text(
+            text = damageType,
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.padding(start = 8.dp)
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Preview(uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+@Composable
+fun WeaponScreenPreview() {
+    AsesmenMobproTheme {
+        WeaponScreen(rememberNavController())
     }
 }
