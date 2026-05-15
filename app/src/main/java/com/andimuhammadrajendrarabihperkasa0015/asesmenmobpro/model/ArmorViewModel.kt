@@ -9,6 +9,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+//IDE Error failed to read the body
 class ArmorViewModel(private val dao: ArmorDao): ViewModel(){
     private val formatter = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
 

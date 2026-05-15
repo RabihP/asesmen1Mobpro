@@ -1,7 +1,7 @@
 <resources>
-    <string name="app_name">LobCorp+</string>
+    <string name="app_name">LobCorp++</string>
     <string name="lc_logo">Lobotomy Corp. Logo</string>
-    <string name="intro">LobCorp+ is non-official app design as a tool for calculating sanity damage done by an abnormality. All you have to do is input the agents current SP, their level, and the abnormality\'s risk level to determine how much sanity damage they will take.</string>
+    <string name="intro">LobCorp++ is non-official app design as a tool for creating custom ego equipment for the game. All you have to do is select what type of equipment you want then input in the forms and save.</string>
     <string name="damage_type">Damage Type</string>
     <string name="ego_grade">Grade</string>
     <string name="one">1</string>
@@ -16,13 +16,9 @@
     <string name="waw">WAW</string>
     <string name="aleph">ALEPH</string>
     <string name="cancel">Cancel</string>
-    <string name="reset">Reset</string>
-    <string name="share">Share</string>
-    <string name="message">LobCorp+ Sanity Result: %1$.0f</string>
-    <string name="sanity_result">Remaining Sanity %1$.0f</string>
     <string name="go_back">Go Back</string>
-    <string name="info_logo">Fear Level Info</string>
-    <string name="fear_level_info">The sanity damage inflicted to an agent depends on their fear level. Fear levels are decided from the level of the agent and the risk level of the abnormality. Abnormality risk is given a value from ZAYIN being 1, to ALEPH being 5. The Formula for Fear level is simply (Agent Level - Risk Level), when an agent has a fear level of 0 or higher, they will receive no sanity damage, when an agent has a fear level of -1, they will lose 10% of their sanity, agents with -2 fear levels will lose 30% of their sanity, agents with -3 fear levels will lose 60% of their sanity, and anything below that the employee will lose 100% of their sanity. The Result of the calculation is rounded to a whole number</string>
+    <string name="info_logo">EGO Info</string>
+    <string name="ego_info">Ego weapons and armor are equipment that are used by the agents of Lobotomy Corporation, Weapons have 4 damage types they can have, while armor have individual resistances to all 4 damage types. The closer to 0 the resistance of an armor the better the defense against that damage type example Red Resistance = 0.5, Pale Resistance = 2.0, so a red attack would get multiplied by 0.5 dividing it in half while a pale attack would multiply the damage by 2.0, doubling it.</string>
     <string name="add_equipment">Add New Equipment</string>
     <string name="list_empty">List is Empty</string>
     <string name="add_weapon">Add Weapon</string>
@@ -45,4 +41,6 @@
     <string name="damage">Damage</string>
     <string name="attack_speed">Attack Speed</string>
     <string name="attack_range">Attack Range</string>
+    <string name="grid">Grid View</string>
+    <string name="list">List View</string>
 </resources>
