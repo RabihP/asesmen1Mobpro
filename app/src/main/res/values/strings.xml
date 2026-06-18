@@ -3,4 +3,7 @@
     <string name="profile">Profile</string>
     <string name="close">Close</string>
     <string name="logout">Logout</string>
+    <string name="error">Error</string>
+    <string name="try_again">Try Again</string>
+    <string name="picture">Picture</string>
 </resources>
