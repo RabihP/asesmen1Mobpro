@@ -15,4 +15,9 @@
     <string name="delete">Delete</string>
     <string name="delete_confirm">Delete this Abno?</string>
     <string name="edit">Edit</string>
+    <string name="zayin">ZAYIN</string>
+    <string name="teth">TETH</string>
+    <string name="he">HE</string>
+    <string name="waw">WAW</string>
+    <string name="aleph">ALEPH</string>
 </resources>

@@ -342,6 +342,12 @@ fun ListItem(
                     fontSize = 14.sp,
                     color = Color.White
                 )
+                Text(
+                    text = abno.risk_level,
+                    fontStyle = FontStyle.Italic,
+                    fontSize = 14.sp,
+                    color = Color.White
+                )
             }
 
             if (abno.user_id == userId) {

@@ -9,11 +9,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,9 +26,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
@@ -44,9 +47,16 @@ fun ShowPictureDialog(
     onDismissRequest: () -> Unit,
     onConfirmation: (String, String, String) -> Unit
 ) {
+    val radioOptions = listOf(
+        stringResource(R.string.zayin),
+        stringResource(R.string.teth),
+        stringResource(R.string.he),
+        stringResource(R.string.waw),
+        stringResource(R.string.aleph)
+    )
     var name by remember { mutableStateOf(abnormality?.name ?: "") }
     var codeName by remember { mutableStateOf(abnormality?.code_name ?: "") }
-    var riskLevel by remember { mutableStateOf(abnormality?.risk_level ?: "") }
+    var riskLevel by remember { mutableStateOf(abnormality?.risk_level ?: radioOptions[0]) }
 
     Dialog(onDismissRequest = {onDismissRequest()}){
         Card(
@@ -100,17 +110,26 @@ fun ShowPictureDialog(
                     ),
                     modifier = Modifier.padding(top = 8.dp)
                 )
-                OutlinedTextField(
-                    value = riskLevel,
-                    onValueChange = {riskLevel= it},
-                    label = { Text(text = stringResource(R.string.risk_level)) },
-                    maxLines = 1,
-                    keyboardOptions = KeyboardOptions(
-                        capitalization = KeyboardCapitalization.Sentences,
-                        imeAction = ImeAction.Done
-                    ),
-                    modifier = Modifier.padding(top = 8.dp)
+                Text(
+                    text = stringResource(R.string.risk_level),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(start = 10.dp, top = 8.dp)
                 )
+                Row(
+                    modifier = Modifier.padding(top = 2.dp)
+                ) {
+                    radioOptions.forEach { text ->
+                        RiskLevelOption(
+                            risk = text,
+                            isSelected = riskLevel == text,
+                            modifier = Modifier.selectable(
+                                selected = riskLevel == text,
+                                onClick = {riskLevel = text},
+                                role = Role.RadioButton
+                            ).padding(start = 16.dp)
+                        )
+                    }
+                }
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
                     horizontalArrangement = Arrangement.Center
@@ -131,6 +150,21 @@ fun ShowPictureDialog(
                 }
             }
         }
+    }
+}
+
+@Composable
+fun RiskLevelOption(risk: String, isSelected: Boolean, modifier: Modifier){
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        RadioButton(selected = isSelected, onClick = null)
+        Text(
+            text = risk,
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(start = 1.dp)
+        )
     }
 }
 

@@ -16,5 +16,10 @@
     <string name="delete">Hapus</string>
     <string name="delete_confirm">Hapus Abno ini?</string>
     <string name="edit">Ubah</string>
+    <string name="zayin">ZAYIN</string>
+    <string name="teth">TETH</string>
+    <string name="he">HE</string>
+    <string name="waw">WAW</string>
+    <string name="aleph">ALEPH</string>
 
 </resources>
