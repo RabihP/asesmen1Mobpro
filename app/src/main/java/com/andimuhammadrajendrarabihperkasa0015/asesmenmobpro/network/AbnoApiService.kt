@@ -1,5 +1,6 @@
 package com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.network
 
+import androidx.compose.ui.input.key.Key
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.model.Abnormality
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.supabase.Supabase_Keys
 import com.squareup.moshi.Moshi
@@ -16,9 +17,10 @@ private val retrofit = Retrofit.Builder().addConverterFactory(MoshiConverterFact
 
 
 interface AbnoApiService {
-    @GET("public/abnormality")
+    @GET("abnormality")
     suspend fun getAbno(
-        @Header("Authorization")userId: String
+        @Header("apikey") apiKey: String = Supabase_Keys.API_KEY,
+        @Header("Authorization") token: String = "Bearer ${Supabase_Keys.API_KEY}"
     ): List<Abnormality>
 
 
@@ -29,8 +31,11 @@ object AbnoApi {
         retrofit.create(AbnoApiService::class.java)
     }
 
-    fun getAbnoUrl(image_Url: String): String {
-        return "${BASE_URL}$image_Url.png"
+    fun getAbnoUrl(image_url: String): String {
+        val projectId = "tdgevulkfhhhvnfzyxzu"
+        val bucketName = "abno_profiles"
+
+        return "https://$projectId.supabase.co/storage/v1/object/public/$bucketName/$image_url.png"
     }
 }
 

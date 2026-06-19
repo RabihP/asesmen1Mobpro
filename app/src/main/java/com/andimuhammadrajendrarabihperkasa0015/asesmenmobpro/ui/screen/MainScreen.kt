@@ -19,9 +19,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -66,6 +69,8 @@ import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.network.AbnoApi
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.network.ApiStatus
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.network.UserDataStore
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.ui.theme.AsesmenMobproTheme
+import com.canhub.cropper.CropImageContractOptions
+import com.canhub.cropper.CropImageOptions
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
@@ -202,7 +207,7 @@ fun ListItem(abno: Abnormality){
         contentAlignment = Alignment.BottomCenter
     ){
         AsyncImage(
-            model = ImageRequest.Builder(LocalContext.current).data(AbnoApi.getAbnoUrl(abno.image_Url)).crossfade(true).build(),
+            model = ImageRequest.Builder(LocalContext.current).data(AbnoApi.getAbnoUrl(abno.image_url)).crossfade(true).build(),
             contentDescription = stringResource(R.string.picture, abno.name),
             contentScale = ContentScale.Crop,
             placeholder = painterResource(id = R.drawable.loading_img),

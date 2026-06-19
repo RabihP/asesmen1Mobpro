@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.model.Abnormality
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.network.AbnoApi
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.network.ApiStatus
+import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.supabase.Supabase_Keys
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -26,11 +27,11 @@ class MainViewModel : ViewModel()  {
     var errorMessage = mutableStateOf<String?>(null)
         private set
 
-    fun retrieveData(user_id: String){
+    fun retrieveData(userId: String){
         viewModelScope.launch( Dispatchers.IO ){
             status.value = ApiStatus.LOADING
             try {
-                data.value = AbnoApi.service.getAbno(user_id)
+                data.value = AbnoApi.service.getAbno()
                 status.value = ApiStatus.SUCCESS
             } catch (e: Exception) {
                 Log.d("MainViewModel", "Failure: ${e.message}")
