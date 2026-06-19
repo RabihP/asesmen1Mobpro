@@ -1,14 +1,20 @@
 package com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.network
 
-import androidx.compose.ui.input.key.Key
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.model.Abnormality
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.supabase.Supabase_Keys
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
+import okhttp3.MultipartBody
+import okhttp3.ResponseBody
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
+import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Header
+import retrofit2.http.Multipart
+import retrofit2.http.POST
+import retrofit2.http.Part
+import retrofit2.http.Path
 
 private const val BASE_URL = Supabase_Keys.API_URL
 
@@ -17,12 +23,27 @@ private val retrofit = Retrofit.Builder().addConverterFactory(MoshiConverterFact
 
 
 interface AbnoApiService {
-    @GET("abnormality")
+    @GET("rest/v1/abnormality")
     suspend fun getAbno(
         @Header("apikey") apiKey: String = Supabase_Keys.API_KEY,
         @Header("Authorization") token: String = "Bearer ${Supabase_Keys.API_KEY}"
     ): List<Abnormality>
 
+    @POST("storage/v1/object/abno_profiles/{path}")
+    @Multipart
+    suspend fun uploadImage(
+        @Path("path") fileName: String,
+        @Part image: MultipartBody.Part,
+        @Header("apikey") apiKey: String = Supabase_Keys.API_KEY,
+        @Header("Authorization") token: String = "Bearer ${Supabase_Keys.API_KEY}"
+    ): ResponseBody
+    @POST("rest/v1/abnormality")
+    suspend fun postAbno(
+        @Body abnormality: Abnormality,
+        @Header("apikey") apiKey: String = Supabase_Keys.API_KEY,
+        @Header("Authorization")token: String = "Bearer ${Supabase_Keys.API_KEY}",
+        @Header("Prefer") prefer: String = "return=representation"
+    ): List<Abnormality>
 
 }
 

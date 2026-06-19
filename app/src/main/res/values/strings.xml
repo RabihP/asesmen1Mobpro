@@ -6,4 +6,10 @@
     <string name="error">Error</string>
     <string name="try_again">Try Again</string>
     <string name="picture">Picture</string>
+    <string name="add_image">Add Image</string>
+    <string name="name">Name</string>
+    <string name="code_name">Code Name</string>
+    <string name="risk_level">Risk Level</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
 </resources>

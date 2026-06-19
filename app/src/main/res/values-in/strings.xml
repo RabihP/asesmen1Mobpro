@@ -7,5 +7,11 @@
     <string name="error">Error</string>
     <string name="try_again">Coba lagi</string>
     <string name="picture">Gambar</string>
+    <string name="add_image">Tambah Gambar</string>
+    <string name="name">Nama</string>
+    <string name="code_name">Kode Nama</string>
+    <string name="risk_level">Tingkat Ancaman</string>
+    <string name="save">Simpan</string>
+    <string name="cancel">Batal</string>
 
 </resources>

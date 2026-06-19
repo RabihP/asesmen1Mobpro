@@ -1,10 +1,16 @@
 package com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.ui.screen
 
+import android.content.ContentResolver
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.ImageDecoder
+import android.os.Build
 import android.os.Bundle
+import android.provider.MediaStore
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
@@ -69,8 +75,10 @@ import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.network.AbnoApi
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.network.ApiStatus
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.network.UserDataStore
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.ui.theme.AsesmenMobproTheme
+import com.canhub.cropper.CropImageContract
 import com.canhub.cropper.CropImageContractOptions
 import com.canhub.cropper.CropImageOptions
+import com.canhub.cropper.CropImageView
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
@@ -101,6 +109,15 @@ fun MainScreen(){
     val errorMessage by viewModel.errorMessage
 
     var showDialog by remember { mutableStateOf(false) }
+    var showPictureDialog by remember { mutableStateOf(false) }
+
+    var bitmap: Bitmap? by remember { mutableStateOf(null) }
+    val launcher = rememberLauncherForActivityResult(CropImageContract()) {
+        bitmap = getCroppedImage(context.contentResolver, it)
+        if(bitmap != null) showPictureDialog = true
+    }
+
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -127,6 +144,23 @@ fun MainScreen(){
                     }
                 }
             )
+        },
+        floatingActionButton = {
+            FloatingActionButton(onClick = {
+                val options = CropImageContractOptions(
+                    null, CropImageOptions(
+                        imageSourceIncludeGallery = false,
+                        imageSourceIncludeCamera = true,
+                        fixAspectRatio = true
+                    )
+                )
+                launcher.launch(options)
+            }) {
+                Icon(
+                    imageVector = Icons.Default.Add,
+                    contentDescription = stringResource(R.string.add_image)
+                )
+            }
         }
     ){
         innerPadding-> MainScreenContent(viewModel ,user.email, Modifier.padding(innerPadding))
@@ -138,6 +172,16 @@ fun MainScreen(){
                 CoroutineScope(Dispatchers.IO).launch { signOut (context, dataStore)
                 }
                 showDialog = false
+            }
+        }
+
+        if (showPictureDialog) {
+            ShowPictureDialog(
+                bitmap = bitmap,
+                onDismissRequest = { showPictureDialog = false }
+            ) {
+                name, codeName, riskLevel -> viewModel.saveData(user.email, name, codeName, riskLevel, bitmap!!)
+                showPictureDialog = false
             }
         }
         if (errorMessage != null) {
@@ -278,6 +322,24 @@ private suspend fun signOut(context: Context, dataStore: UserDataStore){
         dataStore.saveData(User())
     }catch (e: ClearCredentialException){
         Log.e("SIGN-IN","Error: ${e.errorMessage}")
+    }
+}
+
+private fun getCroppedImage(
+    resolver: ContentResolver,
+    result: CropImageView.CropResult
+): Bitmap? {
+    if (!result.isSuccessful) {
+        Log.e("IMAGE", "Error: ${result.error}")
+        return null
+    }
+    val uri = result.uriContent ?: return null
+
+    return if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+        MediaStore.Images.Media.getBitmap(resolver, uri)
+    } else {
+        val source = ImageDecoder.createSource(resolver, uri)
+        ImageDecoder.decodeBitmap(source)
     }
 }
 

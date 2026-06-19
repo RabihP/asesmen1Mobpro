@@ -8,7 +8,6 @@ import androidx.lifecycle.viewModelScope
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.model.Abnormality
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.network.AbnoApi
 import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.network.ApiStatus
-import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.supabase.Supabase_Keys
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -36,6 +35,37 @@ class MainViewModel : ViewModel()  {
             } catch (e: Exception) {
                 Log.d("MainViewModel", "Failure: ${e.message}")
                 status.value = ApiStatus.FAILED
+            }
+        }
+    }
+
+    fun saveData(userId: String, name: String, code_name: String, risk_level: String, bitmap: Bitmap){
+        viewModelScope.launch ( Dispatchers.IO ) {
+            try {
+                val imageName = "${name.replace(" ", "")}Portrait"
+                val stream = ByteArrayOutputStream()
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
+                val byteArray = stream.toByteArray()
+                val requestBody = byteArray.toRequestBody("image/png".toMediaTypeOrNull())
+                val body = MultipartBody.Part.createFormData(
+                    "image", imageName , requestBody
+                )
+                
+                AbnoApi.service.uploadImage("$imageName.png",body)
+
+                val newAbnormality = Abnormality(
+                    id = null,
+                    name = name,
+                    code_name = code_name,
+                    risk_level = risk_level,
+                    user_id = userId,
+                    image_url = imageName
+                )
+                AbnoApi.service.postAbno(newAbnormality)
+                retrieveData(userId)
+            } catch (e: Exception) {
+                Log.d("MainViewModelSave", "Failure: ${e.message}")
+                errorMessage.value = "Error: ${e.message}"
             }
         }
     }
