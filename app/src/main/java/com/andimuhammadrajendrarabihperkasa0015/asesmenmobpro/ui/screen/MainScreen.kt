@@ -154,14 +154,18 @@ fun MainScreen(){
         },
         floatingActionButton = {
             FloatingActionButton(onClick = {
-                val options = CropImageContractOptions(
-                    null, CropImageOptions(
-                        imageSourceIncludeGallery = false,
-                        imageSourceIncludeCamera = true,
-                        fixAspectRatio = true
+                if (user.email.isEmpty()) {
+                    CoroutineScope(Dispatchers.IO).launch { signIn(context, dataStore) }
+                }else {
+                    val options = CropImageContractOptions(
+                        null, CropImageOptions(
+                            imageSourceIncludeGallery = true,
+                            imageSourceIncludeCamera = true,
+                            fixAspectRatio = true
+                        )
                     )
-                )
-                launcher.launch(options)
+                    launcher.launch(options)
+                }
             }) {
                 Icon(
                     imageVector = Icons.Default.Add,
@@ -174,7 +178,7 @@ fun MainScreen(){
             viewModel = viewModel,
             onEdit = { 
                 editId = it
-                bitmap = null // Use existing image when editing
+                bitmap = null
                 showPictureDialog = true
             },
             onDelete = { showDeleteDialog = it },
@@ -208,10 +212,10 @@ fun MainScreen(){
                     viewModel.updateData(
                         id = editId!!.id!!,
                         name = name,
-                        code_name = codeName,
-                        risk_level = riskLevel,
-                        image_url = editId!!.image_url,
-                        user_id = user.email
+                        codeName = codeName,
+                        riskLevel = riskLevel,
+                        imageUrl = editId!!.imageUrl,
+                        userId = user.email
                     )
                 }
                 showPictureDialog = false
@@ -222,7 +226,7 @@ fun MainScreen(){
         if (showDeleteDialog != null){
             DeleteAlertDialog(
                 onDismissRequest = {showDeleteDialog = null}) {
-                viewModel.deleteData(showDeleteDialog?.id, showDeleteDialog?.image_url, user.email)
+                viewModel.deleteData(showDeleteDialog?.id, showDeleteDialog?.imageUrl)
                 showDeleteDialog = null
             }
         }
@@ -245,7 +249,7 @@ fun MainScreenContent(
     val status by viewModel.status.collectAsState()
 
     LaunchedEffect(userId) {
-        viewModel.retrieveData(userId)
+        viewModel.retrieveData()
     }
     when (status) {
         ApiStatus.LOADING -> {
@@ -285,7 +289,7 @@ fun MainScreenContent(
             ) {
                 Text(text = stringResource(id = R.string.error))
                 Button(
-                    onClick = {viewModel.retrieveData(userId)},
+                    onClick = {viewModel.retrieveData()},
                     modifier = Modifier.padding(top = 16.dp),
                     contentPadding = PaddingValues(32.dp,16.dp)
                 ) {
@@ -310,7 +314,7 @@ fun ListItem(
     ){
         AsyncImage(
             model = ImageRequest.Builder(LocalContext.current)
-                .data(AbnoApi.getAbnoUrl(abno.image_url))
+                .data(AbnoApi.getAbnoUrl(abno.imageUrl))
                 .crossfade(true).build(),
             contentDescription = stringResource(R.string.picture, abno.name),
             contentScale = ContentScale.Crop,
@@ -337,20 +341,20 @@ fun ListItem(
                     color = Color.White
                 )
                 Text(
-                    text = abno.code_name,
+                    text = abno.codeName,
                     fontStyle = FontStyle.Italic,
                     fontSize = 14.sp,
                     color = Color.White
                 )
                 Text(
-                    text = abno.risk_level,
+                    text = abno.riskLevel,
                     fontStyle = FontStyle.Italic,
                     fontSize = 14.sp,
                     color = Color.White
                 )
             }
 
-            if (abno.user_id == userId) {
+            if (abno.userId == userId) {
                 IconButton(
                     modifier = Modifier,
                     onClick = { onEdit(abno) }

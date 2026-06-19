@@ -26,7 +26,7 @@ class MainViewModel : ViewModel()  {
     var errorMessage = mutableStateOf<String?>(null)
         private set
 
-    fun retrieveData(userId: String){
+    fun retrieveData(){
         viewModelScope.launch( Dispatchers.IO ){
             status.value = ApiStatus.LOADING
             try {
@@ -39,40 +39,27 @@ class MainViewModel : ViewModel()  {
         }
     }
 
-    fun retrieveDataId(abnoId: String){
-        viewModelScope.launch( Dispatchers.IO ){
-            status.value = ApiStatus.LOADING
-            try {
-                data.value = AbnoApi.service.getAbnoId(abnoId)
-                status.value = ApiStatus.SUCCESS
-            } catch (e: Exception) {
-                Log.d("MainViewModel", "Failure: ${e.message}")
-                status.value = ApiStatus.FAILED
-            }
-        }
-    }
-
-    fun updateData(id: String, name: String, code_name: String, risk_level: String, image_url: String, user_id: String) {
+    fun updateData(id: String, name: String, codeName: String, riskLevel: String, imageUrl: String, userId: String) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val updatedAbno = Abnormality(
                     id = id,
                     name = name,
-                    code_name = code_name,
-                    risk_level = risk_level,
-                    image_url = image_url,
-                    user_id = user_id
+                    codeName = codeName,
+                    riskLevel = riskLevel,
+                    imageUrl = imageUrl,
+                    userId = userId
                 )
                 AbnoApi.service.updateAbno("eq.$id", updatedAbno)
 
-                retrieveData(user_id)
+                retrieveData()
             } catch (e: Exception) {
                 Log.e("MainViewError", "Failure: ${e.message}")
             }
         }
     }
 
-    fun saveData(userId: String, name: String, code_name: String, risk_level: String, bitmap: Bitmap){
+    fun saveData(userId: String, name: String, codeName: String, riskLevel: String, bitmap: Bitmap){
         viewModelScope.launch ( Dispatchers.IO ) {
             try {
                 val imageName = "${name.replace(" ", "")}Portrait"
@@ -88,14 +75,14 @@ class MainViewModel : ViewModel()  {
                 val newAbnormality = Abnormality(
                     id = null,
                     name = name,
-                    code_name = code_name,
-                    risk_level = risk_level,
-                    user_id = userId,
-                    image_url = imageName
+                    codeName = codeName,
+                    riskLevel = riskLevel,
+                    userId = userId,
+                    imageUrl = imageName
                 )
                 AbnoApi.service.postAbno(newAbnormality)
 
-                retrieveData(userId)
+                retrieveData()
             } catch (e: Exception) {
                 Log.d("MainViewModel", "Failure: ${e.message}")
                 errorMessage.value = "Error: ${e.message}"
@@ -103,12 +90,12 @@ class MainViewModel : ViewModel()  {
         }
     }
 
-    fun deleteData(id: String?, image_url: String?, userId: String) {
+    fun deleteData(id: String?, imageUrl: String?) {
         viewModelScope.launch (Dispatchers.IO){
             try{
-                AbnoApi.service.deleteImage("$image_url.png")
+                AbnoApi.service.deleteImage("$imageUrl.png")
                 AbnoApi.service.deleteAbno("eq.$id")
-                retrieveData(userId)
+                retrieveData()
             } catch (e: Exception) {
                 Log.d("MainViewModel", "Failure: ${e.message}")
                 errorMessage.value = "Error: ${e.message}"

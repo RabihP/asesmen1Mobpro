@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">LobCorp+</string>
+    <string name="app_name">LobCorp Jurnal Komunitas</string>
     <string name="profile">Profil</string>
     <string name="close">Tutup</string>
     <string name="logout">Logout</string>

@@ -43,7 +43,8 @@ import com.andimuhammadrajendrarabihperkasa0015.asesmenmobpro.ui.theme.AsesmenMo
 
 @Composable
 fun ShowPictureDialog(
-    bitmap: Bitmap?, abnormality: Abnormality? = null,
+    bitmap: Bitmap?,
+    abnormality: Abnormality? = null,
     onDismissRequest: () -> Unit,
     onConfirmation: (String, String, String) -> Unit
 ) {
@@ -55,8 +56,8 @@ fun ShowPictureDialog(
         stringResource(R.string.aleph)
     )
     var name by remember { mutableStateOf(abnormality?.name ?: "") }
-    var codeName by remember { mutableStateOf(abnormality?.code_name ?: "") }
-    var riskLevel by remember { mutableStateOf(abnormality?.risk_level ?: radioOptions[0]) }
+    var codeName by remember { mutableStateOf(abnormality?.codeName ?: "") }
+    var riskLevel by remember { mutableStateOf(abnormality?.riskLevel ?: radioOptions[0]) }
 
     Dialog(onDismissRequest = {onDismissRequest()}){
         Card(
@@ -78,7 +79,7 @@ fun ShowPictureDialog(
                 } else if (abnormality != null) {
                     AsyncImage(
                         model = ImageRequest.Builder(LocalContext.current)
-                            .data(AbnoApi.getAbnoUrl(abnormality.image_url))
+                            .data(AbnoApi.getAbnoUrl(abnormality.imageUrl))
                             .crossfade(true)
                             .build(),
                         contentDescription = stringResource(R.string.picture, abnormality.name),
