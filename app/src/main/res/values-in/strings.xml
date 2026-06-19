@@ -13,5 +13,8 @@
     <string name="risk_level">Tingkat Ancaman</string>
     <string name="save">Simpan</string>
     <string name="cancel">Batal</string>
+    <string name="delete">Hapus</string>
+    <string name="delete_confirm">Hapus Abno ini?</string>
+    <string name="edit">Ubah</string>
 
 </resources>

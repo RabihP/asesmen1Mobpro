@@ -39,6 +39,39 @@ class MainViewModel : ViewModel()  {
         }
     }
 
+    fun retrieveDataId(abnoId: String){
+        viewModelScope.launch( Dispatchers.IO ){
+            status.value = ApiStatus.LOADING
+            try {
+                data.value = AbnoApi.service.getAbnoId(abnoId)
+                status.value = ApiStatus.SUCCESS
+            } catch (e: Exception) {
+                Log.d("MainViewModel", "Failure: ${e.message}")
+                status.value = ApiStatus.FAILED
+            }
+        }
+    }
+
+    fun updateData(id: String, name: String, code_name: String, risk_level: String, image_url: String, user_id: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val updatedAbno = Abnormality(
+                    id = id,
+                    name = name,
+                    code_name = code_name,
+                    risk_level = risk_level,
+                    image_url = image_url,
+                    user_id = user_id
+                )
+                AbnoApi.service.updateAbno("eq.$id", updatedAbno)
+
+                retrieveData(user_id)
+            } catch (e: Exception) {
+                Log.e("MainViewError", "Failure: ${e.message}")
+            }
+        }
+    }
+
     fun saveData(userId: String, name: String, code_name: String, risk_level: String, bitmap: Bitmap){
         viewModelScope.launch ( Dispatchers.IO ) {
             try {
@@ -50,7 +83,6 @@ class MainViewModel : ViewModel()  {
                 val body = MultipartBody.Part.createFormData(
                     "image", imageName , requestBody
                 )
-                
                 AbnoApi.service.uploadImage("$imageName.png",body)
 
                 val newAbnormality = Abnormality(
@@ -62,24 +94,26 @@ class MainViewModel : ViewModel()  {
                     image_url = imageName
                 )
                 AbnoApi.service.postAbno(newAbnormality)
+
                 retrieveData(userId)
             } catch (e: Exception) {
-                Log.d("MainViewModelSave", "Failure: ${e.message}")
+                Log.d("MainViewModel", "Failure: ${e.message}")
                 errorMessage.value = "Error: ${e.message}"
             }
         }
     }
 
-    private fun Bitmap.toMulipartBody(): MultipartBody.Part {
-        val stream = ByteArrayOutputStream()
-        compress(Bitmap.CompressFormat.JPEG, 80, stream)
-        val byteArray = stream.toByteArray()
-        val requestBody = byteArray.toRequestBody(
-            "image/png".toMediaTypeOrNull(), 0, byteArray.size
-        )
-        return MultipartBody.Part.createFormData(
-            "image", "image.png", requestBody
-        )
+    fun deleteData(id: String?, image_url: String?, userId: String) {
+        viewModelScope.launch (Dispatchers.IO){
+            try{
+                AbnoApi.service.deleteImage("$image_url.png")
+                AbnoApi.service.deleteAbno("eq.$id")
+                retrieveData(userId)
+            } catch (e: Exception) {
+                Log.d("MainViewModel", "Failure: ${e.message}")
+                errorMessage.value = "Error: ${e.message}"
+            }
+        }
     }
 
     fun clearMessage() { errorMessage.value = null}

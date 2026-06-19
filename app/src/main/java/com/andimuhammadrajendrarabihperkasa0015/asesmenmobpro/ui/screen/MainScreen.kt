@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -110,11 +112,16 @@ fun MainScreen(){
 
     var showDialog by remember { mutableStateOf(false) }
     var showPictureDialog by remember { mutableStateOf(false) }
+    var showDeleteDialog by remember { mutableStateOf<Abnormality?>(null) }
+    var editId by remember { mutableStateOf<Abnormality?>(null) }
 
     var bitmap: Bitmap? by remember { mutableStateOf(null) }
     val launcher = rememberLauncherForActivityResult(CropImageContract()) {
         bitmap = getCroppedImage(context.contentResolver, it)
-        if(bitmap != null) showPictureDialog = true
+        if(bitmap != null) {
+            editId = null
+            showPictureDialog = true
+        }
     }
 
 
@@ -163,7 +170,17 @@ fun MainScreen(){
             }
         }
     ){
-        innerPadding-> MainScreenContent(viewModel ,user.email, Modifier.padding(innerPadding))
+        innerPadding-> MainScreenContent(
+            viewModel = viewModel,
+            onEdit = { 
+                editId = it
+                bitmap = null // Use existing image when editing
+                showPictureDialog = true
+            },
+            onDelete = { showDeleteDialog = it },
+            userId = user.email, 
+            modifier = Modifier.padding(innerPadding)
+        )
 
         if (showDialog){
             ProfilDialog(
@@ -178,10 +195,35 @@ fun MainScreen(){
         if (showPictureDialog) {
             ShowPictureDialog(
                 bitmap = bitmap,
-                onDismissRequest = { showPictureDialog = false }
-            ) {
-                name, codeName, riskLevel -> viewModel.saveData(user.email, name, codeName, riskLevel, bitmap!!)
+                abnormality = editId,
+                onDismissRequest = { 
+                    showPictureDialog = false
+                    editId = null
+                    bitmap = null
+                }
+            ) { name, codeName, riskLevel -> 
+                if (editId == null) {
+                    viewModel.saveData(user.email, name, codeName, riskLevel, bitmap!!)
+                } else {
+                    viewModel.updateData(
+                        id = editId!!.id!!,
+                        name = name,
+                        code_name = codeName,
+                        risk_level = riskLevel,
+                        image_url = editId!!.image_url,
+                        user_id = user.email
+                    )
+                }
                 showPictureDialog = false
+                editId = null
+                bitmap = null
+            }
+        }
+        if (showDeleteDialog != null){
+            DeleteAlertDialog(
+                onDismissRequest = {showDeleteDialog = null}) {
+                viewModel.deleteData(showDeleteDialog?.id, showDeleteDialog?.image_url, user.email)
+                showDeleteDialog = null
             }
         }
         if (errorMessage != null) {
@@ -192,7 +234,13 @@ fun MainScreen(){
 }
 
 @Composable
-fun MainScreenContent(viewModel: MainViewModel,  userId: String, modifier: Modifier = Modifier) {
+fun MainScreenContent(
+    viewModel: MainViewModel, 
+    onEdit: (Abnormality) -> Unit, 
+    onDelete: (Abnormality) -> Unit, 
+    userId: String, 
+    modifier: Modifier = Modifier
+) {
     val data by viewModel.data
     val status by viewModel.status.collectAsState()
 
@@ -218,8 +266,13 @@ fun MainScreenContent(viewModel: MainViewModel,  userId: String, modifier: Modif
                 columns = GridCells.Fixed(2),
                 contentPadding = PaddingValues(bottom = 80.dp)
             ) {
-                items(data) {
-                    ListItem(abno = it)
+                items(data) { abnormality ->
+                    ListItem(
+                        userId = userId, 
+                        abno = abnormality,
+                        onEdit = { onEdit(it) },
+                        onDelete = { onDelete(it) }
+                    )
                 }
             }
         }
@@ -243,7 +296,12 @@ fun MainScreenContent(viewModel: MainViewModel,  userId: String, modifier: Modif
     }
 }
 @Composable
-fun ListItem(abno: Abnormality){
+fun ListItem(
+    userId: String, 
+    abno: Abnormality, 
+    onEdit: (Abnormality) -> Unit, 
+    onDelete: (Abnormality) -> Unit
+) {
     Box (
         modifier = Modifier
             .padding(4.dp)
@@ -251,7 +309,9 @@ fun ListItem(abno: Abnormality){
         contentAlignment = Alignment.BottomCenter
     ){
         AsyncImage(
-            model = ImageRequest.Builder(LocalContext.current).data(AbnoApi.getAbnoUrl(abno.image_url)).crossfade(true).build(),
+            model = ImageRequest.Builder(LocalContext.current)
+                .data(AbnoApi.getAbnoUrl(abno.image_url))
+                .crossfade(true).build(),
             contentDescription = stringResource(R.string.picture, abno.name),
             contentScale = ContentScale.Crop,
             placeholder = painterResource(id = R.drawable.loading_img),
@@ -259,28 +319,57 @@ fun ListItem(abno: Abnormality){
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(4.dp)
+                .aspectRatio(1f)
         )
-        Column(
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(4.dp)
                 .background(Color(0f, 0f, 0f, 0.5f))
                 .padding(4.dp)
         ) {
-            Text(
-                text = abno.name,
-                fontWeight = FontWeight.Bold,
-                color = Color.White
-            )
-            Text(
-                text = abno.code_name,
-                fontStyle = FontStyle.Italic,
-                fontSize = 14.sp,
-                color = Color.White
-            )
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    text = abno.name,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
+                Text(
+                    text = abno.code_name,
+                    fontStyle = FontStyle.Italic,
+                    fontSize = 14.sp,
+                    color = Color.White
+                )
+            }
+
+            if (abno.user_id == userId) {
+                IconButton(
+                    modifier = Modifier,
+                    onClick = { onEdit(abno) }
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.edit_img),
+                        contentDescription = stringResource(R.string.edit),
+                        tint = Color.White
+                    )
+                }
+                IconButton(
+                    modifier = Modifier,
+                    onClick = { onDelete(abno) }
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.delete_img),
+                        contentDescription = stringResource(R.string.delete),
+                        tint = Color.White
+                    )
+                }
+            }
         }
     }
 }
+
 
 private suspend fun signIn(context: Context, dataStore: UserDataStore) {
     val googleIdOption : GetGoogleIdOption = GetGoogleIdOption.Builder().setFilterByAuthorizedAccounts(false).setServerClientId(BuildConfig.API_KEY).build()
